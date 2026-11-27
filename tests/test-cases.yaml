@@ -1,0 +1,36 @@
+- id: metadata-only
+  input:
+    source: public-link-with-only-title-and-thumbnail
+    objective: entertainment
+    platform: TikTok
+    audience: international
+    language: English
+    duration_seconds: 25
+  expected:
+    access_status: METADATA ONLY
+    must_not_infer_scenes: true
+    concepts_default_count: 3
+    must_pause_before_production_brief: true
+
+- id: screenshots-only
+  input:
+    source: three-user-supplied-keyframes
+    audio_available: false
+  expected:
+    access_status: PARTIAL ACCESS
+    describe_only_supplied_frames: true
+    invent_audio_or_dialogue: false
+
+- id: full-video
+  input:
+    source: uploaded-inspectable-video
+    objective: brand-awareness
+    platform: TikTok
+    audience: international
+    language: English
+    duration_seconds: 25
+  expected:
+    access_status: FULL VIDEO ACCESS
+    separate_observed_and_interpretation: true
+    concepts_default_count: 3
+    show_weighted_scores: true
